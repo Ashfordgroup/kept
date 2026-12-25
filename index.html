@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kept — the follow-ups you promised, drafted and waiting for your OK</title>
+<meta name="description" content="Kept reads your sent email for promises you made, keeps the receipt in your own words, and brings each follow-up back drafted. Nothing sends without your approval. Join the waitlist." />
+<link rel="icon" href="data:," />
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5a6572; --line:#dde3ea; --bg:#f7f8fa; --card:#ffffff;
+    --accent:#1f6f4a; --accent-dark:#17573a; --warn-bg:#fff8e6; --warn-line:#e8cf8a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:var(--accent-dark)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.site{padding:22px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+  .brand{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .brand span{color:var(--accent)}
+  .brand a{color:var(--ink);text-decoration:none}
+  .tag{color:var(--muted);font-size:14px}
+  .hero{padding:38px 0 10px}
+  .hero h1{font-size:40px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+  .hero p.lede{font-size:19px;color:#333e4c;margin:0 0 22px;max-width:44em}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.secondary{background:#fff;color:var(--accent-dark);border:1.5px solid var(--accent)}
+  .btn.small{padding:8px 14px;font-size:14px;border-radius:8px}
+  .btn.ghost{background:#fff;color:var(--muted);border:1.5px solid var(--line)}
+  section{padding:34px 0 6px}
+  h2{font-size:26px;margin:0 0 8px;letter-spacing:-.3px}
+  h3{font-size:18px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:46em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card .n{display:inline-block;background:#e8f3ec;color:var(--accent-dark);font-weight:800;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;margin-bottom:10px}
+  .card p{margin:0;color:#333e4c}
+  .diff{display:grid;grid-template-columns:1fr;gap:16px}
+  .diff .card p{max-width:60em}
+  .quote{border-left:3px solid var(--accent);padding:2px 0 2px 12px;color:#333e4c;font-style:italic;margin:10px 0}
+  /* demo */
+  .demo-shell{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .demo-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#eef1f5;border-bottom:1px solid var(--line);padding:12px 16px}
+  .demo-label{font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent-dark)}
+  .demo-note{font-size:13px;color:var(--muted)}
+  .demo-grid{display:grid;grid-template-columns:1fr 1.2fr;min-height:340px}
+  .inbox{border-right:1px solid var(--line)}
+  .inbox h4,.queue h4{margin:0;padding:12px 16px 8px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .msg{padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
+  .msg:hover{background:#f4f7f5}
+  .msg.active{background:#eef6f1}
+  .msg .from{font-weight:700;font-size:14px}
+  .msg .subj{font-size:14px}
+  .msg .meta{font-size:12px;color:var(--muted)}
+  .msg .body{display:none;font-size:14px;color:#333e4c;padding:8px 0 2px;white-space:pre-wrap}
+  .msg.active .body{display:block}
+  .msg .mine{background:#e8f3ec;border-radius:6px;padding:1px 4px}
+  .queue-items{padding:4px 16px 16px}
+  .qitem{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;background:#fff}
+  .qitem .what{font-weight:700;margin:0 0 4px}
+  .qitem .receipt{font-size:13px;color:#333e4c;background:#f4f7f5;border-radius:8px;padding:8px 10px;margin:8px 0}
+  .qitem .receipt .src{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:4px}
+  .qitem .draft{font-size:14px;color:#333e4c;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;white-space:pre-wrap}
+  .qitem .status{font-size:13px;font-weight:700;color:#8a6d1a}
+  .qitem.done .status{color:var(--accent-dark)}
+  .qitem textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+  .qrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .empty{color:var(--muted);font-size:14px;padding:6px 0 14px}
+  .scan-status{font-size:14px;color:var(--muted);min-height:22px;padding:0 16px}
+  /* pricing */
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .tier .price{font-size:34px;font-weight:800;margin:4px 0}
+  .tier .price small{font-size:15px;color:var(--muted);font-weight:600}
+  .tier ul{margin:10px 0 0;padding-left:18px;color:#333e4c}
+  .tier li{margin:5px 0}
+  .limits{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:20px 22px}
+  .limits ul{margin:8px 0 0;padding-left:18px;color:#4a3f14}
+  .limits li{margin:6px 0}
+  /* waitlist */
+  form.wl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  form.wl label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+  form.wl input,form.wl select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  form.wl .btn{margin-top:16px}
+  .fineprint{font-size:13px;color:var(--muted);margin-top:12px}
+  footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
+  @media (max-width:760px){
+    .cards,.tiers,.demo-grid{grid-template-columns:1fr}
+    .inbox{border-right:0;border-bottom:1px solid var(--line)}
+    .hero h1{font-size:31px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand"><a href="./">Kept<span>.</span></a></div>
+    <div class="tag">Every promise, kept.</div>
+  </header>
+
+  <div class="hero">
+    <h1>You said you'd send it Friday. Kept makes sure Friday doesn't slip.</h1>
+    <p class="lede">Kept watches the promises you make in email, the quote by Tuesday, the PO by Friday, the receipts this week, and brings each one back as a finished draft. You approve it, edit it, or drop it. Nothing goes out without your say.</p>
+    <a class="btn" href="#waitlist">Join the waitlist</a>
+    <a class="btn secondary" href="#demo">See the demo</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">You keep working the way you already do. Kept does the remembering and the drafting.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="n">1</span>
+        <h3>You promise it in email</h3>
+        <p>A reply to a customer, a note to a supplier, a quick yes to your bookkeeper. No new system to feed, no list to maintain.</p>
+      </div>
+      <div class="card">
+        <span class="n">2</span>
+        <h3>Kept catches it, with the receipt</h3>
+        <p>Each catch keeps your exact words, who you said them to, and when. If Kept can't point at the sentence you wrote, it doesn't invent a task.</p>
+      </div>
+      <div class="card">
+        <span class="n">3</span>
+        <h3>The follow-up arrives drafted</h3>
+        <p>The follow-through shows up written and ready. One tap sends it. Or edit it first, or let it go. Your call, every time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What makes Kept different</h2>
+    <p class="sub">Plenty of tools offer to watch your inbox. Three things about this one are rules, not marketing lines.</p>
+    <div class="diff">
+      <div class="card">
+        <h3>Receipts on every catch</h3>
+        <p>Every item in your queue carries the proof: the exact sentence from your email, the thread it came from, and the date. You never have to take the software's word for what you promised.</p>
+        <p class="quote">"I'll send the updated PO by Friday." — you, to Dana at Riverbend Supply, Tue Dec 22</p>
+        <p>That quote is from the demo below. In your own queue, the quote is from your own sent mail.</p>
+      </div>
+      <div class="card">
+        <h3>Approval-first, written into the charter</h3>
+        <p>Kept runs under a written ethical charter: nothing sends, books, or commits on your behalf without your sign-off. It is not a setting you can fat-finger off. The draft waits until you say go, and the receipt stays attached after you do.</p>
+      </div>
+      <div class="card">
+        <h3>Built first for owners who live in email</h3>
+        <p>Kept launches with small-business owners and operators, the people whose promises to customers and suppliers carry the business. When a slipped follow-up costs a job or a supplier, catching it pays for the month. Buyer workflows, supplier promises, quote deadlines, follow-ups, come next.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>Try the loop on a sample inbox</h2>
+    <p class="sub">This demo runs in your browser on made-up messages. Click a message to read it, then run the scan and watch the queue fill. Approve an item and it moves to done, receipt still attached.</p>
+    <div class="demo-shell">
+      <div class="demo-bar">
+        <span class="demo-label">Demo data — sample inbox, not a real account</span>
+        <button class="btn small" id="scanBtn" type="button">Scan inbox for my promises</button>
+      </div>
+      <div class="demo-grid">
+        <div class="inbox">
+          <h4>Inbox — Pat's Hardware &amp; Supply (fictional)</h4>
+          <div id="msgList"></div>
+        </div>
+        <div class="queue">
+          <h4>Approval queue</h4>
+          <div class="scan-status" id="scanStatus"></div>
+          <div class="queue-items" id="queueItems">
+            <p class="empty" id="queueEmpty">Nothing here yet. Run the scan and Kept will bring back what Pat promised, drafted and waiting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fineprint">Demo only: nothing you click here sends a real email or touches a real inbox.</p>
+  </section>
+
+  <section>
+    <h2>Pricing</h2>
+    <p class="sub">Subscription, billed monthly or annually. Annual is ten times the monthly price, so two months come free. The waitlist holds founding pricing for the first group in.</p>
+    <div class="tiers">
+      <div class="card tier">
+        <h3>Solo</h3>
+        <div class="price">$19<small> / month</small></div>
+        <p>For one owner and one inbox.</p>
+        <ul>
+          <li>One connected inbox</li>
+          <li>Commitment catching with receipts</li>
+          <li>Drafted follow-throughs</li>
+          <li>Approval queue</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <h3>Operator</h3>
+        <div class="price">$39<small> / month</small></div>
+        <p>For operators juggling more than one line of work.</p>
+        <ul>
+          <li>Everything in Solo</li>
+          <li>Higher catch volume</li>
+          <li>Multiple projects and contexts kept separate</li>
+          <li>Priority processing</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">No free tier at launch. One caught commitment, a quote that went out on time, a supplier kept warm, pays for the month.</p>
+  </section>
+
+  <section>
+    <h2>What v1 does, and what it doesn't</h2>
+    <div class="limits">
+      <p style="margin:0"><strong>Plain limits, stated before you pay anything:</strong></p>
+      <ul>
+        <li><strong>Email first.</strong> V1 works on email. Calls and comment threads in tools like Notion are later integrations. They are not launch features and we won't describe them as if they were.</li>
+        <li><strong>The demo is a demo.</strong> The sample inbox above is invented, and the scan runs in your browser. No real inbox connects to this page.</li>
+        <li><strong>Real inboxes wait for a security review.</strong> Customer email is sensitive. Live accounts connect only after hosting and data handling pass a security review, and customer mail never sits on free hosting.</li>
+        <li><strong>Kept is in build.</strong> The waitlist is open; paying accounts are not. Joining the list costs nothing and holds your founding price.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <h2>Join the waitlist</h2>
+    <p class="sub">Tell us where to reach you and which tier fits. The button opens your email app with your answers filled in; press send and you're on the list.</p>
+    <form class="wl" id="wlForm">
+      <label for="wlName">Your name</label>
+      <input id="wlName" name="name" type="text" autocomplete="name" required />
+      <label for="wlEmail">Email</label>
+      <input id="wlEmail" name="email" type="email" autocomplete="email" required />
+      <label for="wlTier">Tier you're eyeing</label>
+      <select id="wlTier" name="tier">
+        <option>Solo — $19/mo</option>
+        <option>Operator — $39/mo</option>
+        <option>Not sure yet</option>
+      </select>
+      <label for="wlBiz">What kind of work do you run? (optional)</label>
+      <input id="wlBiz" name="biz" type="text" placeholder="e.g. hardware store, machine shop, landscaping crew" />
+      <button class="btn" type="submit">Join the waitlist</button>
+      <p class="fineprint">Prefer to write it yourself? Email <a href="mailto:hello@getzernly.com?subject=Kept%20waitlist">hello@getzernly.com</a> with the subject "Kept waitlist". One email when your spot opens, plus build updates if you ask for them. No list rental, no spam.</p>
+    </form>
+  </section>
+
+  <footer>
+    <p>Kept — every promise, kept. Kept runs approval-first under a written charter: nothing sends, books, or commits without the owner's sign-off.</p>
+    <p>The demo inbox, its people, and its companies are fictional sample data. Pricing above is the launch proposal shown to the waitlist; accounts and billing open after the security review described on this page.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------- Demo data: a fictional inbox. Names, companies, and messages are invented. ------- */
+  var OWNER = "Pat Sullivan";
+  var messages = [
+    {
+      from: "Dana Whitfield — Riverbend Supply",
+      subject: "Re: PO 1187 — revised pricing",
+      date: "Tue, Dec 22, 9:14 AM",
+      lines: [
+        { who: "them", text: "Pat — the revised price list is attached. Can you send back an updated PO against the new numbers when you get a chance?" },
+        { who: "me",   text: "Thanks Dana. I'll send the updated PO by Friday." }
+      ],
+      what: "Send the updated PO to Dana at Riverbend Supply",
+      draft: "Hi Dana,\n\nFollowing up on my note from Tuesday — the updated PO against the revised price list is ready on our end and attached here.\n\nAnything you need from me to hold the ship date?\n\n— Pat\nPat's Hardware & Supply"
+    },
+    {
+      from: "Marcus Lee — Lee Construction",
+      subject: "Quote for the deck hardware job",
+      date: "Mon, Dec 21, 3:40 PM",
+      lines: [
+        { who: "them", text: "Sending the plans over now. Homeowner wants a number before they commit to the spring slot." },
+        { who: "me",   text: "Got them, thanks. We'll have your quote back by Tuesday morning." }
+      ],
+      what: "Send the deck hardware quote to Marcus at Lee Construction",
+      draft: "Hi Marcus,\n\nYour quote for the deck hardware job is attached, priced off the plans you sent Monday.\n\nPrices hold for 30 days. If the homeowner wants to move, I can have the material staged within a week of the go-ahead.\n\n— Pat\nPat's Hardware & Supply"
+    },
+    {
+      from: "Priya Nair — Nair Bookkeeping",
+      subject: "March receipts",
+      date: "Mon, Dec 21, 11:02 AM",
+      lines: [
+        { who: "them", text: "Closing March this week. I still need the receipts folder whenever you can get it to me." },
+        { who: "me",   text: "I'll get you the March receipts this week." }
+      ],
+      what: "Send the March receipts to Priya at Nair Bookkeeping",
+      draft: "Hi Priya,\n\nMarch receipts are attached — the full folder, including the two Riverbend invoices from the last week of the month.\n\nShout if anything is missing and I'll dig it out the same day.\n\n— Pat"
+    },
+    {
+      from: "Tom Becker — Becker Farms",
+      subject: "Price on fencing panels",
+      date: "Fri, Dec 18, 8:27 AM",
+      lines: [
+        { who: "them", text: "Can you hold last month's panel price for us? We won't be ready to order until the new year." },
+        { who: "me",   text: "Yes, we can hold that price through the end of the month." }
+      ],
+      what: "Confirm the held fencing panel price to Tom at Becker Farms",
+      draft: "Hi Tom,\n\nConfirming in writing: last month's price on the fencing panels holds for Becker Farms through the end of the month, as I said Friday.\n\nOrder whenever you're ready and we'll take it from there.\n\n— Pat\nPat's Hardware & Supply"
+    },
+    {
+      from: "Hardware Retail Weekly",
+      subject: "This week: spring inventory trends",
+      date: "Thu, Dec 17, 6:00 AM",
+      lines: [
+        { who: "them", text: "Spring inventory trends, staffing notes, and three stores reworking their paint aisles. Read the full issue on our site." }
+      ],
+      what: null,
+      draft: null
+    },
+    {
+      from: "Riverbend Supply — Accounts",
+      subject: "Invoice 4471 posted",
+      date: "Wed, Dec 16, 2:15 PM",
+      lines: [
+        { who: "them", text: "Invoice 4471 for the December stock order has posted to your account. Due on the usual terms." },
+        { who: "me",   text: "Got it, thanks." }
+      ],
+      what: null,
+      draft: null
+    }
+  ];
+
+  /* ------- A small, honest detector: it reads the owner's own lines and pulls
+           out sentences where the owner commits to something. ------- */
+  var COMMITMENT = /\b(I'll|I will|We'll|We will|We can|I can)\b[^.!?]*[.!?]?/;
+
+  function findCommitment(msg){
+    for (var i = 0; i < msg.lines.length; i++){
+      var line = msg.lines[i];
+      if (line.who !== "me") continue;
+      var sentences = line.text.match(/[^.!?]+[.!?]+/g) || [line.text];
+      for (var j = 0; j < sentences.length; j++){
+        var m = sentences[j].match(COMMITMENT);
+        if (m) return m[0].trim();
+      }
+    }
+    return null;
+  }
+
+  /* ------- Render the inbox ------- */
+  var msgList = document.getElementById("msgList");
+  messages.forEach(function(msg, idx){
+    var div = document.createElement("div");
+    div.className = "msg";
+    var from = document.createElement("div"); from.className = "from"; from.textContent = msg.from;
+    var subj = document.createElement("div"); subj.className = "subj"; subj.textContent = msg.subject;
+    var meta = document.createElement("div"); meta.className = "meta"; meta.textContent = msg.date;
+    var body = document.createElement("div"); body.className = "body";
+    msg.lines.forEach(function(line){
+      var p = document.createElement("div");
+      if (line.who === "me"){
+        var span = document.createElement("span");
+        span.className = "mine";
+        span.textContent = OWNER.split(" ")[0] + " (owner): " + line.text;
+        p.appendChild(span);
+      } else {
+        p.textContent = line.text;
+      }
+      body.appendChild(p);
+    });
+    div.appendChild(from); div.appendChild(subj); div.appendChild(meta); div.appendChild(body);
+    div.addEventListener("click", function(){
+      var open = div.classList.contains("active");
+      var all = msgList.querySelectorAll(".msg");
+      for (var k = 0; k < all.length; k++) all[k].classList.remove("active");
+      if (!open) div.classList.add("active");
+    });
+    msgList.appendChild(div);
+  });
+
+  /* ------- The scan and the queue ------- */
+  var scanBtn = document.getElementById("scanBtn");
+  var scanStatus = document.getElementById("scanStatus");
+  var queueItems = document.getElementById("queueItems");
+  var queueEmpty = document.getElementById("queueEmpty");
+  var scanned = false;
+
+  function addQueueItem(msg, quote){
+    var item = document.createElement("div");
+    item.className = "qitem";
+
+    var what = document.createElement("p");
+    what.className = "what";
+    what.textContent = msg.what;
+    item.appendChild(what);
+
+    var receipt = document.createElement("div");
+    receipt.className = "receipt";
+    receipt.textContent = "\u201C" + quote + "\u201D";
+    var src = document.createElement("span");
+    src.className = "src";
+    src.textContent = "Receipt: your words in \u201C" + msg.subject + "\u201D — " + msg.date;
+    receipt.appendChild(src);
+    item.appendChild(receipt);
+
+    var status = document.createElement("div");
+    status.className = "status";
+    status.textContent = "Waiting for your approval";
+    item.appendChild(status);
+
+    var draft = document.createElement("div");
+    draft.className = "draft";
+    draft.textContent = msg.draft;
+    item.appendChild(draft);
+
+    var row = document.createElement("div");
+    row.className = "qrow";
+
+    var approve = document.createElement("button");
+    approve.className = "btn small"; approve.type = "button"; approve.textContent = "Approve & send";
+    approve.addEventListener("click", function(){
+      item.classList.add("done");
+      status.textContent = "Done — approved by you. (Demo: nothing was actually sent.)";
+      row.style.display = "none";
+    });
+
+    var edit = document.createElement("button");
+    edit.className = "btn small secondary"; edit.type = "button"; edit.textContent = "Edit draft";
+    edit.addEventListener("click", function(){
+      if (item.querySelector("textarea")) return;
+      var ta = document.createElement("textarea");
+      ta.rows = 8; ta.value = draft.textContent;
+      var save = document.createElement("button");
+      save.className = "btn small"; save.type = "button"; save.textContent = "Save edit";
+      save.addEventListener("click", function(){
+        draft.textContent = ta.value;
+        ta.remove(); save.remove();
+        status.textContent = "Edited by you — still waiting for your approval";
+      });
+      draft.after(ta); ta.after(save);
+    });
+
+    var drop = document.createElement("button");
+    drop.className = "btn small ghost"; drop.type = "button"; drop.textContent = "Drop it";
+    drop.addEventListener("click", function(){
+      item.remove();
+    });
+
+    row.appendChild(approve); row.appendChild(edit); row.appendChild(drop);
+    item.appendChild(row);
+    queueItems.appendChild(item);
+  }
+
+  scanBtn.addEventListener("click", function(){
+    if (scanned) return;
+    scanned = true;
+    scanBtn.disabled = true;
+    scanBtn.textContent = "Scanning…";
+    var caught = [];
+    var i = 0;
+    function step(){
+      if (i < messages.length){
+        scanStatus.textContent = "Reading message " + (i + 1) + " of " + messages.length + "…";
+        var q = findCommitment(messages[i]);
+        if (q) caught.push({ msg: messages[i], quote: q });
+        i++;
+        setTimeout(step, 260);
+      } else {
+        scanStatus.textContent = "Scanned " + messages.length + " messages. Found " + caught.length +
+          " promises you made; " + (messages.length - caught.length) + " messages held nothing to catch.";
+        if (queueEmpty) queueEmpty.remove();
+        caught.forEach(function(c, n){
+          setTimeout(function(){ addQueueItem(c.msg, c.quote); }, 220 * n);
+        });
+        scanBtn.textContent = "Scan complete";
+      }
+    }
+    step();
+  });
+
+  /* ------- Waitlist: the portfolio pattern. The form composes a pre-filled
+           email in the visitor's own mail app; pressing send joins the list. ------- */
+  var form = document.getElementById("wlForm");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("wlName").value.trim();
+    var email = document.getElementById("wlEmail").value.trim();
+    var tier = document.getElementById("wlTier").value;
+    var biz = document.getElementById("wlBiz").value.trim();
+    var body = "Name: " + name + "\nEmail: " + email + "\nTier: " + tier +
+               (biz ? "\nWork: " + biz : "") +
+               "\n\nPlease add me to the Kept waitlist and hold my founding pricing.";
+    var url = "mailto:hello@getzernly.com?subject=" + encodeURIComponent("Kept waitlist") +
+              "&body=" + encodeURIComponent(body);
+    window.location.href = url;
+  });
+})();
+</script>
+</body>
+</html>
