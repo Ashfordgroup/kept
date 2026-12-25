@@ -322,7 +322,7 @@
 
   /* ------- A small, honest detector: it reads the owner's own lines and pulls
            out sentences where the owner commits to something. ------- */
-  var COMMITMENT = /\b(I'll|I will|We'll|We will|We can|I can)\b[^.!?]*[.!?]?/;
+  var COMMITMENT = /\b(I'll|I will|We'll|We will|We can|I can)\b[^.!?]*[.!?]?/i;
 
   function findCommitment(msg){
     for (var i = 0; i < msg.lines.length; i++){
