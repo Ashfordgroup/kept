@@ -78,6 +78,10 @@
   .limits{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:20px 22px}
   .limits ul{margin:8px 0 0;padding-left:18px;color:#4a3f14}
   .limits li{margin:6px 0}
+  /* faq + compare */
+  .faq-item{border-top:1px solid var(--line);padding:14px 0}
+  .faq-item h3{margin:0 0 4px}
+  .faq-item p{margin:0;color:#333e4c;max-width:60em}
   /* waitlist */
   form.wl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   form.wl label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
@@ -108,7 +112,7 @@
   </div>
 
   <section>
-    <h2>How it works</h2>
+    <h2>How does Kept work?</h2>
     <p class="sub">You keep working the way you already do. Kept does the remembering and the drafting.</p>
     <div class="cards">
       <div class="card">
@@ -130,7 +134,7 @@
   </section>
 
   <section>
-    <h2>What makes Kept different</h2>
+    <h2>What makes Kept different?</h2>
     <p class="sub">Plenty of tools offer to watch your inbox. Three things about this one are rules, not marketing lines.</p>
     <div class="diff">
       <div class="card">
@@ -176,7 +180,7 @@
   </section>
 
   <section>
-    <h2>Pricing</h2>
+    <h2>What does Kept cost?</h2>
     <p class="sub">Subscription, billed monthly or annually. Annual is ten times the monthly price, so two months come free. The waitlist holds founding pricing for the first group in.</p>
     <div class="tiers">
       <div class="card tier">
@@ -206,7 +210,12 @@
   </section>
 
   <section>
-    <h2>What v1 does, and what it doesn't</h2>
+    <h2>How does Kept compare?</h2>
+    <p class="sub">The closest product is ReadyWhen, and the free alternative is a to-do list you keep by hand. We put the three side by side on one page, including the places where ReadyWhen is ahead of us today. <a href="compare.html">Read the comparison</a>.</p>
+  </section>
+
+  <section>
+    <h2>What does v1 do, and what doesn't it do?</h2>
     <div class="limits">
       <p style="margin:0"><strong>Plain limits, stated before you pay anything:</strong></p>
       <ul>
@@ -215,6 +224,39 @@
         <li><strong>Real inboxes wait for a security review.</strong> Customer email is sensitive. Live accounts connect only after hosting and data handling pass a security review, and customer mail never sits on free hosting.</li>
         <li><strong>Kept is in build.</strong> The waitlist is open; paying accounts are not. Joining the list costs nothing and holds your founding price.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions owners ask us</h2>
+    <p class="sub">Short answers, in plain words. If your question is not here, it is one of the things the waitlist email can ask.</p>
+    <div class="faq-item">
+      <h3>Is there a tool that tracks the commitments I make in email?</h3>
+      <p>That is the job Kept is built for. It reads your sent mail, finds the sentences where you promised something, and keeps each one in a queue until the follow-up goes out. Kept is in build today: the waitlist is open and the demo on this page runs the full loop on a sample inbox.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does Kept know what I promised?</h3>
+      <p>It looks for commitment sentences in mail you sent, words like "I'll send the updated PO by Friday," and attaches that exact sentence to the item as a receipt, with the thread and the date. If it cannot point at a sentence you wrote, it does not invent a task.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does Kept send email on its own?</h3>
+      <p>No. Every follow-up arrives as a draft and waits. Kept runs under a written charter that makes your sign-off a rule, and there is no setting that turns the rule off. You approve, edit, or drop each item yourself.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How is this different from a to-do list?</h3>
+      <p>A to-do list holds what you remembered to type into it. The promises that slip are the ones made in passing, inside a reply, with no time to open another app. Kept starts from the mail you already sent, so the catching does not depend on your memory at the end of the day.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What does Kept cost?</h3>
+      <p>Solo is $19 a month for one owner and one inbox. Operator is $39 a month, with higher catch volume and separate projects. Annual billing is ten times the monthly price, so two months come free. There is no free tier at launch, and the waitlist holds founding pricing for the first group in.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When can I connect my real inbox?</h3>
+      <p>After hosting and data handling pass a security review. Customer mail is sensitive, it never sits on free hosting, and we would rather hold the launch than connect real inboxes before that review is done. V1 is email first when it opens; calls and tools like Notion come later.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Who is Kept built for first?</h3>
+      <p>Small-business owners and operators whose promises to customers and suppliers carry the business: a quote owed to a contractor, a PO owed to a supplier, receipts owed to a bookkeeper. If a slipped follow-up costs you a job, the $19 is priced against that.</p>
     </div>
   </section>
 
@@ -241,6 +283,7 @@
 
   <footer>
     <p>Kept — every promise, kept. Kept runs approval-first under a written charter: nothing sends, books, or commits without the owner's sign-off.</p>
+    <p><a href="compare.html">Kept vs ReadyWhen vs a to-do list</a> · <a href="#faq">Questions owners ask us</a></p>
     <p>The demo inbox, its people, and its companies are fictional sample data. Pricing above is the launch proposal shown to the waitlist; accounts and billing open after the security review described on this page.</p>
   </footer>
 

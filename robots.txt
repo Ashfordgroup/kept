@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashfordgroup.github.io/kept/sitemap.xml
